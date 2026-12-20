@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bell-hauling.github.io/sitemap.xml
