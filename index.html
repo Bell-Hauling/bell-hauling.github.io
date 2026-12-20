@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell Hauling | Denton County Junk Removal</title>
+<link rel="icon" type="image/svg+xml" href="/Web/bell.svg">
+<meta property="og:site_name" content="Bell Hauling">
+<meta name="description" content="Veteran-owned hauling in Denton County, TX. Text Bell Hauling a photo and your ZIP code for a free quote, or estimate your pickup online.">
+<link rel="canonical" href="https://bell-hauling.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bell Hauling","alternateName":"Bell Hauling & Junk Removal","url":"https://bell-hauling.github.io/"}</script>
+<script>
+const analyticsId='G-7PYPWX90N5';
+function analyticsOff(){
+  try { return navigator.globalPrivacyControl || localStorage.getItem('bellAnalytics')==='off'; }
+  catch { return true; }
+}
+window.dataLayer=window.dataLayer||[];
+function gtag(){if(!analyticsOff()) window.dataLayer.push(arguments)}
+if(!analyticsOff()){
+  gtag('js',new Date());
+  gtag('config',analyticsId,{
+    allow_google_signals:false, allow_ad_personalization_signals:false,
+    page_location:location.origin+location.pathname,
+    page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+  });
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+analyticsId;
+  document.head.appendChild(tag);
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0a2458;font:18px/1.5 system-ui,sans-serif}main,footer,header{width:min(1100px,90%);margin:auto}header{padding:24px 0;border-bottom:2px solid #eef2f9;font-size:24px;font-weight:900}span{color:#c1121f}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:7vh 0}img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}h1{font-size:clamp(40px,5vw,70px);line-height:1.04;letter-spacing:-.045em;margin:.3em 0}strong{font-size:14px;letter-spacing:.07em}a{color:inherit;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:12px}nav a{padding:13px 18px;border-radius:8px;font-weight:bold;text-decoration:none;background:#eef2f9}nav a:first-child{background:#c1121f;color:white}footer{padding:22px 0;border-top:2px solid #eef2f9;font-size:14px}summary,button{cursor:pointer}details{margin-top:10px}button{padding:10px}@media(max-width:760px){main{grid-template-columns:1fr;gap:16px;padding:30px 0}img{aspect-ratio:1.7}nav a{width:100%;text-align:center}}
+</style></head><body><header>Bell <span>Hauling</span></header>
+<main><section><strong>VETERAN-OWNED · DENTON COUNTY, TX</strong>
+<h1>Junk removal &amp; hauling</h1><p>From a single couch to a full garage cleanout, text a photo of what needs to go and your ZIP code for a free quote.</p>
+<nav><a href="sms:+19402410933">Text a photo</a><a href="/Web/#estimate">Estimate online</a></nav>
+<p><a href="tel:+19402410933">Call 940-241-0933</a></p><a href="/Web/">View services and service areas →</a></section>
+<img src="/Web/DTrailer-1024.jpg" alt="Bell Hauling trailer"></main>
+<footer>© 2026 Bell Hauling & Junk Removal<details><summary>Privacy &amp; analytics</summary>
+<p>We use Google Analytics cookies to measure visits, call and text button clicks, and use of our estimator. Google processes browser and device information. We do not send message contents or contact numbers as event details. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a></p>
+<button type="button" id="analytics-choice">Turn off analytics on this browser</button></details></footer>
+
+<script>
+const choice=document.getElementById('analytics-choice');
+if(analyticsOff()) choice.textContent='Analytics off on this browser';
+choice.onclick=()=>{
+  try{
+    localStorage.setItem('bellAnalytics','off');
+    window['ga-disable-'+analyticsId]=true;
+    choice.textContent='Analytics off on this browser';
+  }catch{choice.textContent='Analytics off on this browser'}
+};
+
+document.addEventListener('click',e=>{
+const link=e.target.closest('a');
+if(link && ['tel:','sms:'].includes(link.protocol)) gtag('event',link.protocol==='tel:'?'call_click':'text_click',{placement:'hero'});
+});
+</script></body></html>
