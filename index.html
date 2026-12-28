@@ -10,10 +10,18 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/Web/bell.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="Bell Hauling">
-<meta name="description" content="Veteran-owned junk removal in Argyle and Denton County. From single-item pickup to garage cleanouts, text a photo for a free quote or estimate your pickup online.">
+<meta name="description" content="Veteran-owned junk removal in Argyle and Denton County, TX. Estimate a washer at $70 or a standard couch at $80. Text a photo for a free quote.">
 <link rel="canonical" href="https://bell-hauling.github.io/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://bell-hauling.github.io/#business","name":"Bell Hauling & Junk Removal","url":"https://bell-hauling.github.io/","telephone":"+19402410933","image":"https://bell-hauling.github.io/Web/DTrailer.jpg","areaServed":["Argyle, TX","Lantana, TX","Highland Village, TX","Bartonville, TX","Double Oak, TX","Flower Mound, TX","Denton, TX","Copper Canyon, TX","Lewisville, TX","Northlake, TX","Justin, TX","Roanoke, TX","Corinth, TX","Trophy Club, TX","Lake Dallas, TX","Ponder, TX","The Colony, TX"]}</script>
+<meta property="og:site_name" content="Bell Hauling">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Junk Removal &amp; Hauling in Denton County, TX | Bell Hauling">
+<meta property="og:description" content="Veteran-owned junk removal in Argyle and Denton County, TX. Estimate a washer at $70 or a standard couch at $80. Text a photo for a free quote.">
+<meta property="og:url" content="https://bell-hauling.github.io/">
+<meta property="og:image" content="https://bell-hauling.github.io/Web/scrap-wood-1200.jpg">
+<meta property="og:image:alt" content="White pickup and flatbed trailer loaded with strapped-down scrap wood">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="White pickup and flatbed trailer loaded with strapped-down scrap wood">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://bell-hauling.github.io/#business","name":"Bell Hauling & Junk Removal","url":"https://bell-hauling.github.io/","telephone":"+19402410933","image":"https://bell-hauling.github.io/Web/scrap-wood-1200.jpg","areaServed":["Argyle, TX","Lantana, TX","Highland Village, TX","Bartonville, TX","Double Oak, TX","Flower Mound, TX","Denton, TX","Copper Canyon, TX","Lewisville, TX","Northlake, TX","Justin, TX","Roanoke, TX","Corinth, TX","Trophy Club, TX","Lake Dallas, TX","Ponder, TX","The Colony, TX"]}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
@@ -84,13 +92,18 @@ h2::after{content:"★ ★ ★";display:block;color:var(--red);font-size:1rem;le
 .cta .btn{margin-bottom:16px}
 @media(max-width:760px){.logo{font-size:1rem}}
 .hero figure{aspect-ratio:4/3}
-.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;position:relative}
-.gallery figure{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start}
-@media(max-width:760px){.gallery figure{flex-basis:82%}}
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;overflow:visible}
-.gallery figure{flex:none;grid-column:span 2;aspect-ratio:1}
-.gallery figure:nth-child(n+4){grid-column:span 3;aspect-ratio:3/2}
-@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}.gallery figure,.gallery figure:nth-child(n+4){grid-column:span 1;aspect-ratio:1;flex:none}.gallery figure:last-child{grid-column:span 2;aspect-ratio:3/2}}
+.gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.gallery figure{grid-column:span 2;aspect-ratio:4/3}
+.gallery figure:nth-last-child(-n+2){grid-column:span 3}
+.gallery .wide{grid-column:1/-1;aspect-ratio:1200/636}
+.hero h1{font-size:clamp(2.35rem,5.25vw,4.45rem);line-height:1.02}
+.band .hero strong{display:block;color:white;font-size:1.18em;margin-bottom:6px}
+@media(max-width:760px){
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gallery figure,.gallery figure:nth-last-child(-n+2){grid-column:span 1}
+.gallery .wide,.gallery figure:last-child{grid-column:1/-1}
+.hero h1{font-size:clamp(2rem,9.6vw,3.8rem)}
+}
 </style>
 <script>
 const analyticsId='G-7PYPWX90N5';
@@ -165,23 +178,23 @@ footer button{font:inherit;padding:5px 12px}
 <div class="band"><div class="wrap hero">
  <div>
   <div class="vet"><span>★★★</span>Veteran owned</div>
-  <h1>You text.<br>We haul.</h1>
-  <p>From single-item pickup to garage cleanouts, we haul junk along FM 407 in Argyle and across Denton County. Text a photo of what needs to go, your ZIP code and your preferred pickup day for a free quote.</p>
-  <a class="btn" href="sms:+19402410933">Text 940-241-0933</a> <a class="preview" href="#estimate">Quick estimate ↓</a>
+  <h1>Junk removal in<br>Denton County, TX</h1>
+  <p><strong>You text. We haul.</strong> From one couch to a garage cleanout, we serve Argyle and nearby communities along FM 407. Text a photo, your ZIP code and a pickup day for a free quote.</p>
+  <a class="btn" href="sms:+19402410933">Text 940-241-0933</a> <a class="preview" href="#estimate">Estimate your price ↓</a>
  </div>
- <figure><img src="/Web/DTrailer-540.jpg" srcset="/Web/DTrailer-540.jpg 540w, /Web/DTrailer-1024.jpg 1024w" sizes="(max-width:760px) 94vw, (max-width:1100px) 43vw, 462px" width="540" height="675" fetchpriority="high" decoding="async" alt="Bell Hauling trailer"></figure>
+ <figure><img src="/Web/DTrailer-540.jpg" srcset="/Web/DTrailer-540.jpg 540w, /Web/DTrailer-1024.jpg 1024w" sizes="(max-width:760px) 94vw, (max-width:1100px) 43vw, 462px" width="540" height="675" fetchpriority="high" decoding="async" alt="Black tandem-axle dump trailer hitched to a white pickup"></figure>
 </div></div>
 <div class="stripes" aria-hidden="true"></div>
 
 <section id="work" class="soft"><div class="wrap">
- <h2>Our work</h2>
- <!-- To add a photo: copy one <figure> line and change the file name -->
+ <h2>Recent hauls</h2>
  <div class="gallery" id="gallery">
-  <figure><img src="/Web/Branches-540.jpg" srcset="/Web/Branches-540.jpg 540w, /Web/Branches-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Branch and yard debris"></figure>
-  <figure><img src="/Web/Car-540.jpg" srcset="/Web/Car-540.jpg 540w, /Web/Car-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Car"></figure>
-  <figure><img src="/Web/LandfillDozer-540.jpg" srcset="/Web/LandfillDozer-540.jpg 540w, /Web/LandfillDozer-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Dozer at the landfill"></figure>
-  <figure><img src="/Web/Lumber-540.jpg" srcset="/Web/Lumber-540.jpg 540w, /Web/Lumber-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Lumber haul"></figure>
-  <figure><img src="/Web/Boxes-540.jpg" srcset="/Web/Boxes-540.jpg 540w, /Web/Boxes-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Boxes ready to haul"></figure>
+  <figure class="wide"><img src="/Web/scrap-wood-540.jpg" srcset="/Web/scrap-wood-540.jpg 540w, /Web/scrap-wood-1200.jpg 1200w" sizes="(max-width:1100px) 96vw, 1056px" width="1200" height="636" loading="lazy" decoding="async" alt="White pickup and flatbed trailer loaded with strapped-down scrap wood"></figure>
+  <figure><img src="/Web/Branches-540.jpg" srcset="/Web/Branches-540.jpg 540w, /Web/Branches-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Cut branches piled on a trailer behind a white pickup"></figure>
+  <figure><img src="/Web/Car-540.jpg" srcset="/Web/Car-540.jpg 540w, /Web/Car-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="A stripped car body secured on a flatbed trailer"></figure>
+  <figure><img src="/Web/LandfillDozer-540.jpg" srcset="/Web/LandfillDozer-540.jpg 540w, /Web/LandfillDozer-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="A bulldozer working behind a load of bagged waste at the landfill"></figure>
+  <figure><img src="/Web/Lumber-540.jpg" srcset="/Web/Lumber-540.jpg 540w, /Web/Lumber-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Long boards stacked lengthwise on a flatbed trailer"></figure>
+  <figure><img src="/Web/Boxes-540.jpg" srcset="/Web/Boxes-540.jpg 540w, /Web/Boxes-1024.jpg 1024w" sizes="(max-width:760px) 50vw, 520px" width="540" height="540" loading="lazy" decoding="async" alt="Open cardboard boxes filling a black dump trailer"></figure>
  </div>
 </div></section>
 
@@ -204,7 +217,8 @@ footer button{font:inherit;padding:5px 12px}
 <a href="/Web/donation-delivery.html">Donation pickup and delivery</a></div></div></div></section>
 <section id="estimate" class="soft"><div class="wrap">
  <h2>Quick estimate</h2>
- <p style="margin:-12px 0 24px"><a href="/Web/junk-removal-pricing.html">See example prices and how the pickup fee works →</a></p>
+ <p style="margin:0 0 26px">A washer is about <b>$70</b> and a standard couch about <b>$80</b>. Book both at the same stop for an estimated <b>$110</b>, including one $40 pickup fee.</p>
+ <p style="margin:-12px 0 24px"><a href="/Web/junk-removal-pricing.html">Compare pickup prices →</a></p>
  <div class="est">
   <div id="rows"></div>
   <div class="total" aria-live="polite">
