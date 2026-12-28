@@ -53,6 +53,7 @@ section{padding:72px 0}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .cols div{border-top:4px solid var(--ink);padding-top:16px}
 .cols p{color:var(--muted)}
+.pickup-town{display:block;font-weight:800;margin-bottom:6px}#pickup-town{display:block;margin:0 0 20px;padding:12px;width:100%;max-width:28rem;min-height:48px;background:white;color:var(--ink);font:inherit;font-size:1rem;border:1px solid #8695b2;border-radius:8px}#price[data-range="true"]{font-size:clamp(1.75rem,5vw,2.65rem)}
 .est{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:16px 18px;border-radius:10px;margin-bottom:10px}
 .row small{display:block;color:var(--muted)}
@@ -188,13 +189,33 @@ footer button{font:inherit;padding:5px 12px}
 <section id="estimate" class="soft"><div class="wrap">
  <h2>Quick estimate</h2>
  <p style="margin:-12px 0 24px"><a href="/Web/junk-removal-pricing.html">See example prices and how the pickup fee works →</a></p>
+ <label class="pickup-town" for="pickup-town">Pickup town</label>
+<select id="pickup-town"><option value="">Choose a town for an exact fee</option>
+<option value="Argyle" data-fee="40">Argyle · $40 pickup</option>
+<option value="Bartonville" data-fee="40">Bartonville · $40 pickup</option>
+<option value="Copper Canyon" data-fee="40">Copper Canyon · $40 pickup</option>
+<option value="Corinth" data-fee="50">Corinth · $50 pickup</option>
+<option value="Denton" data-fee="40" selected>Denton · $40 pickup</option>
+<option value="Double Oak" data-fee="40">Double Oak · $40 pickup</option>
+<option value="Flower Mound" data-fee="40">Flower Mound · $40 pickup</option>
+<option value="Highland Village" data-fee="40">Highland Village · $40 pickup</option>
+<option value="Justin" data-fee="50">Justin · $50 pickup</option>
+<option value="Lake Dallas" data-fee="50">Lake Dallas · $50 pickup</option>
+<option value="Lantana" data-fee="40">Lantana · $40 pickup</option>
+<option value="Lewisville" data-fee="40">Lewisville · $40 pickup</option>
+<option value="Northlake" data-fee="40">Northlake · $40 pickup</option>
+<option value="Ponder" data-fee="50">Ponder · $50 pickup</option>
+<option value="Roanoke" data-fee="50">Roanoke · $50 pickup</option>
+<option value="The Colony" data-fee="50">The Colony · $50 pickup</option>
+<option value="Trophy Club" data-fee="50">Trophy Club · $50 pickup</option>
+</select>
  <div class="est">
   <div id="rows"></div>
   <div class="total" aria-live="polite">
    <strong id="price">$0</strong>
    <p id="count">Add items to see your estimate.</p>
    <a class="btn" id="send" href="sms:+19402410933">Text us</a>
-   <p class="note">Includes one $40 service fee per pickup. Final price may vary with volume and access. Ask about military and senior discounts.</p>
+   <p class="note">One pickup fee per stop, regardless of item count. Final price may vary with volume and access. Ask about military and senior discounts.</p>
   </div>
  </div>
 </div></section>
@@ -234,7 +255,7 @@ footer button{font:inherit;padding:5px 12px}
 </div></section>
 
 <section id="faq"><div class="wrap"><h2>Pickup questions</h2><details><summary>What should I text for a free quote?</summary><p>Send a wide photo of the items, your pickup ZIP code and a preferred day. Mention stairs, gates or a long carry. You can attach photos after your messaging app opens.</p></details>
-<details><summary>How does the estimate work?</summary><p>The calculator adds one $40 service fee per pickup, plus $40 per furniture item or $30 per appliance, outdoor item or debris item. Volume, weight and access can change the final price. Text photos for large or mixed loads.</p></details>
+<details><summary>How does the estimate work?</summary><p>The pickup fee in Denton is $40 per stop, plus $40 per furniture item or $30 per appliance, outdoor item or debris item. Volume, weight and access can change the final price. Text photos for large or mixed loads.</p></details>
 <details><summary>Can I schedule a same-day pickup?</summary><p>Text your ZIP code and the time you need the items gone. We’ll check the route and confirm whether we can fit you in. Sending a text does not reserve a time.</p></details>
 <details><summary>Can I drop items off?</summary><p>No. We come to you. For hazardous or unusual materials, tell us the type and quantity before booking so we can confirm whether pickup is available.</p></details>
 <details><summary>Do you donate or recycle?</summary><p>When possible, we donate suitable items and recycle materials such as electronics and metal. Acceptance depends on the item’s condition and local facilities.</p></details>
@@ -271,9 +292,6 @@ document.addEventListener('click',e=>{
 const smsBase='sms:+19402410933';
 const smsBody=/iPhone|iPad|iPod/i.test(navigator.userAgent)|| (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)?'&body=':'?body=';
 const quoteIntro="Hi Bell Hauling! I need a pickup in Denton, TX.";
-function smsLink(message){return smsBase+smsBody+encodeURIComponent(quoteIntro+' '+message)}
-const defaultText=smsLink('Can I get a quote? My ZIP code is ');
-document.querySelectorAll('a[href^="sms:"]').forEach(a=>a.href=defaultText);
 const items=[
  ['furniture','Furniture','Sofas, tables, beds, dressers',40],
  ['appliance','Appliances','Fridges, washers, dryers, TVs',30],
@@ -289,19 +307,34 @@ rows.onclick=e=>{
  const i=+b.dataset.i;
  counts[i]=Math.max(0,counts[i]+ +b.dataset.c);
  document.getElementById('c'+i).textContent=counts[i];
+ refreshEstimate();
+};
+const pickupTown=document.getElementById("pickup-town");
+pickupTown.onchange=refreshEstimate;
+window.addEventListener("pageshow",refreshEstimate);
+function refreshEstimate(){
+ const town=pickupTown.value;
+ const fee=Number(pickupTown.selectedOptions[0].dataset.fee)||0;
  const n=counts.reduce((a,c)=>a+c,0);
- const total=n?40+counts.reduce((a,c,k)=>a+c*items[k][3],0):0;
- document.getElementById('price').textContent='$'+total;
+ const subtotal=counts.reduce((a,c,k)=>a+c*items[k][3],0);
+ const total=!n?'$0':fee?'$'+(subtotal+fee):'$'+(subtotal+40)+'–$'+(subtotal+50);
+ const price=document.getElementById('price');
+ price.textContent=total;
+ price.dataset.range=String(Boolean(n&&!fee));
  if(n && !estimated){
    estimated=true;
    gtag('event','estimate_created',{placement:'calculator'});
  }
- document.getElementById('count').textContent=n?n+(n>1?' items':' item')+', including a $40 service fee':'Add items to see your estimate.';
+ document.getElementById('count').textContent=n?n+(n>1?' items':' item')+(fee?', including a $'+fee+' pickup fee':' including pickup. Choose a town to narrow the estimate.'):'Add items to see your estimate.';
  const list=items.map((it,k)=>counts[k]?counts[k]+' '+it[1].toLowerCase():'').filter(Boolean).join(', ');
  const send=document.getElementById('send');
  send.textContent=n?'Text us this estimate':'Text us';
- send.href=n?smsLink(`I need a haul: ${list}. Website estimate: $${total}. My ZIP code is `):defaultText;
-};
+ const intro=town?'Hi Bell Hauling! I need a pickup in '+town+', TX.':quoteIntro.replace(/I need a pickup in [^,]+, TX[.]/,'I need a pickup.');
+ const message=n?'I need a haul: '+list+'. Website estimate: '+total+(fee?' including a $'+fee+' pickup fee':' depending on town')+'. My ZIP code is ':'Can I get a quote? My ZIP code is ';
+ send.href=smsBase+smsBody+encodeURIComponent(intro+' '+message);
+ document.querySelectorAll('a[href^="sms:"]').forEach(a=>{if(a.id!=='send')a.href=smsBase+smsBody+encodeURIComponent(intro+' Can I get a quote? My ZIP code is ')});
+}
+refreshEstimate();
 </script>
 </body>
 </html>
